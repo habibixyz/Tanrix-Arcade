@@ -1,0 +1,41 @@
+[
+  {
+    "id": "one-pixel-bridge",
+    "week": 1,
+    "title": "One-Pixel Bridge",
+    "tagline": "Hold to grow, release to drop, and land dead-center. 50 bridges to The Summit.",
+    "tags": ["1-Button", "Daily", "Top 50"],
+    "path": "./games/one-pixel-bridge/",
+    "cover": "./games/one-pixel-bridge/cover-630x500.png",
+    "accent": "#f5c26b",
+    "bestKey": "opb_save_v1",
+    "bestField": "bestScore",
+    "status": "live"
+  },
+  {
+    "id": "paper-fold",
+    "week": 2,
+    "title": "Paper Fold",
+    "tagline": "Hold to fold the left page onto the right and shatter mirror-aligned shards.",
+    "tags": ["1-Button", "Origami", "New"],
+    "path": "./games/paper-fold/",
+    "cover": null,
+    "accent": "#b53127",
+    "bestKey": "paper_fold_best_v1",
+    "bestField": null,
+    "status": "live"
+  },
+  {
+    "id": "week-3-teaser",
+    "week": 3,
+    "title": "Next Drop",
+    "tagline": "A brand-new 1-button micro-game drops next week.",
+    "tags": ["Coming Soon"],
+    "path": null,
+    "cover": null,
+    "accent": "#38bdf8",
+    "bestKey": null,
+    "bestField": null,
+    "status": "coming-soon"
+  }
+]
