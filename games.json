@@ -13,29 +13,42 @@
     "status": "live"
   },
   {
-    "id": "paper-fold",
+    "id": "carrom",
     "week": 2,
-    "title": "Paper Fold",
-    "tagline": "Hold to fold the left page onto the right and shatter mirror-aligned shards.",
-    "tags": ["1-Button", "Origami", "New"],
-    "path": "./games/paper-fold/",
+    "title": "Carrom",
+    "tagline": "Pull & flick the striker with real physics. Pocket coins and the Red Queen vs. AI or 2P.",
+    "tags": ["Physics", "vs AI", "2P Local"],
+    "path": "./games/carrom/",
     "cover": null,
-    "accent": "#b53127",
-    "bestKey": "paper_fold_best_v1",
+    "accent": "#f5c26b",
+    "bestKey": null,
     "bestField": null,
     "status": "live"
   },
   {
-    "id": "week-3-teaser",
+    "id": "snakes-and-ladders",
     "week": 3,
-    "title": "Next Drop",
-    "tagline": "A brand-new 1-button micro-game drops next week.",
-    "tags": ["Coming Soon"],
-    "path": null,
+    "title": "Snakes & Ladders",
+    "tagline": "Classic 10x10 board with animated hops, ladders, and snakes. Play vs. AI or up to 4P.",
+    "tags": ["Board", "vs AI", "4P Local"],
+    "path": "./games/snakes-and-ladders/",
     "cover": null,
-    "accent": "#38bdf8",
+    "accent": "#4ade80",
     "bestKey": null,
     "bestField": null,
-    "status": "coming-soon"
+    "status": "live"
+  },
+  {
+    "id": "ludo",
+    "week": 4,
+    "title": "Ludo",
+    "tagline": "Classic 4-color race with safe stars, captures, and home-stretch sprints vs. AI or friends.",
+    "tags": ["Board", "vs AI", "4P Local"],
+    "path": "./games/ludo/",
+    "cover": null,
+    "accent": "#ef4444",
+    "bestKey": null,
+    "bestField": null,
+    "status": "live"
   }
 ]
