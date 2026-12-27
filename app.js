@@ -1,6 +1,46 @@
-import { getPlayerHandle, setPlayerHandle, readGameBest } from './shared/profile.js';
+import { getPlayerHandle, setPlayerHandle } from './shared/profile.js';
 
-const grid = document.getElementById('games-grid');
+const GAMES = [
+  {
+    id: 'one-pixel-bridge',
+    section: 'arcade',
+    title: 'One-Pixel Bridge',
+    tagline: 'Hold to grow, release to drop, and land dead-center. Cross 50 bridges to reach The Summit.',
+    path: './games/one-pixel-bridge/',
+    cover: './games/one-pixel-bridge/icon-512.png',
+    status: 'live',
+  },
+  {
+    id: 'carrom',
+    section: 'board',
+    title: 'Carrom',
+    tagline: 'Pull and flick the striker with real physics. Pocket coins and the Red Queen vs. AI or 2P.',
+    path: './games/carrom/',
+    cover: './games/carrom/cover.png',
+    status: 'live',
+  },
+  {
+    id: 'snakes-and-ladders',
+    section: 'board',
+    title: 'Snakes & Ladders',
+    tagline: 'Classic 10x10 board with animated hops, ladders, and snakes. Play vs. AI or up to 4 friends.',
+    path: './games/snakes-and-ladders/',
+    cover: './games/snakes-and-ladders/cover.png',
+    status: 'live',
+  },
+  {
+    id: 'ludo',
+    section: 'board',
+    title: 'Ludo',
+    tagline: 'Classic four-color race with safe stars, captures, and home-stretch sprints vs. AI or local.',
+    path: './games/ludo/',
+    cover: './games/ludo/cover.png',
+    status: 'live',
+  },
+];
+
+const gridArcade = document.getElementById('grid-arcade');
+const gridBoard = document.getElementById('grid-board');
 const handleInput = document.getElementById('handle-input');
 const btnSaveHandle = document.getElementById('btn-save-handle');
 const btnInstall = document.getElementById('btn-install');
@@ -31,40 +71,31 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 
-async function renderGames() {
-  const res = await fetch('./games.json');
-  const games = await res.json();
-  grid.innerHTML = '';
+function buildCard(g) {
+  const el = document.createElement('a');
+  el.className = 'game-card';
+  el.href = g.path;
+  el.innerHTML = `
+    <div class="card-cover">
+      <img src="${g.cover}" alt="${g.title}" loading="lazy" />
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">${g.title}</h3>
+      <p class="card-desc">${g.tagline}</p>
+    </div>
+  `;
+  return el;
+}
 
-  for (const g of games) {
-    const isLive = g.status === 'live';
-    const el = document.createElement(isLive ? 'a' : 'div');
-    el.className = `card ${isLive ? 'live' : 'soon'}`;
-    if (isLive) el.href = g.path;
+function renderGames() {
+  gridArcade.innerHTML = '';
+  gridBoard.innerHTML = '';
 
-    const best = isLive ? readGameBest(g) : null;
-    const bestLabel = best !== null && best > 0 ? `BEST: ${best}` : 'NEW';
-
-    el.innerHTML = `
-      <div class="cover" style="border-bottom: 2px solid ${g.accent || '#f5c26b'}">
-        ${g.cover
-          ? `<img src="${g.cover}" alt="${g.title}" loading="lazy" />`
-          : `<span class="cover-placeholder">${g.title}</span>`}
-      </div>
-      <div class="card-body">
-        <div class="week-row">
-          <span>WEEK ${String(g.week).padStart(2, '0')}</span>
-          <div class="tags">${(g.tags || []).map((t) => `<span class="tag">${t}</span>`).join('')}</div>
-        </div>
-        <h2>${g.title}</h2>
-        <p>${g.tagline}</p>
-        <div class="card-foot">
-          <span>${isLive ? bestLabel : 'DROPPING SOON'}</span>
-          <span class="play-cta">${isLive ? 'PLAY →' : 'LOCKED'}</span>
-        </div>
-      </div>
-    `;
-    grid.appendChild(el);
+  for (const g of GAMES) {
+    if (g.status !== 'live') continue;
+    const card = buildCard(g);
+    if (g.section === 'arcade') gridArcade.appendChild(card);
+    else gridBoard.appendChild(card);
   }
 }
 

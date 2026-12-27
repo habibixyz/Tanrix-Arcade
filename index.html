@@ -3,42 +3,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d0f18" />
+  <meta name="theme-color" content="#121316" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Tanrix Arcade · 1-Button Micro-Games</title>
+  <title>Tanrix — Play Arcade &amp; Board Games</title>
   <link rel="icon" type="image/svg+xml" href="./games/one-pixel-bridge/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./games/one-pixel-bridge/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="shell">
-    <header class="topbar">
-      <div class="brand">
-        <span class="eyebrow">TANRIX GAMES · NEW GAME EVERY WEEK</span>
-        <h1>Tanrix Arcade</h1>
-      </div>
-      <div class="topbar-actions">
-        <div class="handle-box" id="handle-box">
-          <input type="text" id="handle-input" maxlength="18" placeholder="Your arcade handle" aria-label="Arcade handle" />
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="./" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5" fill="#f59e0b"/>
+            <circle cx="8.5" cy="8.5" r="1.8" fill="#121316"/>
+            <circle cx="15.5" cy="8.5" r="1.8" fill="#121316"/>
+            <circle cx="12" cy="12" r="1.8" fill="#121316"/>
+            <circle cx="8.5" cy="15.5" r="1.8" fill="#121316"/>
+            <circle cx="15.5" cy="15.5" r="1.8" fill="#121316"/>
+          </svg>
+        </span>
+        <span class="brand-name">tanrix</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#arcade">Arcade</a>
+        <a href="#board">Board</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="handle-box">
+          <input type="text" id="handle-input" maxlength="18" placeholder="Player name" aria-label="Player name" />
           <button type="button" id="btn-save-handle">Save</button>
         </div>
-        <button type="button" class="install-pill hidden" id="btn-install">Install</button>
+        <button type="button" class="btn-install hidden" id="btn-install">INSTALL</button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <section class="games-grid" id="games-grid"></section>
-    </main>
+  <main class="page">
+    <section class="section" id="arcade">
+      <div class="section-head">
+        <h2 class="section-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="sec-icon"><path d="M12 2a9 9 0 0 0-9 9v10l3-2 3 2 3-2 3 2 3-2 3 2V11a9 9 0 0 0-9-9Zm-3 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg>
+          Arcade
+        </h2>
+      </div>
+      <div class="card-grid" id="grid-arcade"></div>
+    </section>
 
-    <footer class="foot">
-      <span>Tanrix Games · 100% original browser micro-games</span>
-    </footer>
-  </div>
+    <section class="section" id="board">
+      <div class="section-head">
+        <h2 class="section-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="sec-icon"><path d="M19 21H5v-2l2-2v-5H5V9h3V6l2-2h4l2 2v3h3v3h-2v5l2 2v2Z"/></svg>
+          Board
+        </h2>
+      </div>
+      <div class="card-grid" id="grid-board"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Tanrix Games · Instant play in your browser</span>
+  </footer>
 
   <script type="module" src="app.js"></script>
 </body>
