@@ -1,6 +1,6 @@
-# Weekly Arcade
+# Tanrix Arcade
 
-A growing collection of original, 60 FPS one-button browser micro-games—**1 new game every week**.
+A growing collection of original, 60 FPS one-button browser micro-games by **Tanrix Games**—**1 new game every week**.
 
 ## Current Lineup
 

@@ -1,6 +1,6 @@
 {
-  "name": "Weekly Arcade",
-  "short_name": "Weekly Arcade",
+  "name": "Tanrix Arcade",
+  "short_name": "Tanrix Arcade",
   "description": "A new 1-button browser micro-game every week.",
   "start_url": "./",
   "scope": "./",
