@@ -34,5 +34,32 @@
     "path": "./games/ludo/",
     "cover": "./games/ludo/cover.png",
     "status": "live"
+  },
+  {
+    "id": "dots-and-boxes",
+    "section": "board",
+    "title": "Dots & Boxes",
+    "tagline": "Connect dots, trap chains, and claim boxes for bonus turns vs. smart AI or 2P Local.",
+    "path": "./games/dots-and-boxes/",
+    "cover": "./games/dots-and-boxes/cover.svg",
+    "status": "live"
+  },
+  {
+    "id": "merge-drop",
+    "section": "arcade",
+    "title": "Merge Drop",
+    "tagline": "Drop and bounce numbered orbs to merge 2s all the way up to 2048 before the cup overflows.",
+    "path": "./games/merge-drop/",
+    "cover": "./games/merge-drop/cover.svg",
+    "status": "live"
+  },
+  {
+    "id": "orbit-pin",
+    "section": "arcade",
+    "title": "Orbit Pin",
+    "tagline": "Time your taps to stick pins into a spinning core, snag gold gems, and survive boss rounds.",
+    "path": "./games/orbit-pin/",
+    "cover": "./games/orbit-pin/cover.svg",
+    "status": "live"
   }
 ]

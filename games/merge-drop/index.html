@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090b10" />
+  <title>Merge Drop · Tanrix Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css?v=3" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="icon-btn back-btn" href="../../" aria-label="Back to Arcade">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        <span>Arcade</span>
+      </a>
+
+      <div class="hud-cluster" aria-label="Game stats">
+        <div class="hud-item">
+          <span class="hud-label">SCORE</span>
+          <strong id="score" class="hud-val">0</strong>
+        </div>
+        <div class="hud-sep"></div>
+        <div class="hud-item">
+          <span class="hud-label">BEST</span>
+          <strong id="best" class="hud-val muted">0</strong>
+        </div>
+        <div class="hud-sep"></div>
+        <div class="hud-item next-wrap">
+          <span class="hud-label">NEXT</span>
+          <span id="next-dot" class="next-dot">2</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btn-sound" class="icon-btn sq-btn" type="button" aria-label="Toggle sound">
+          <svg id="icon-sound-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="icon-sound-off" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+        <button id="btn-pause" class="icon-btn sq-btn" type="button" aria-label="Pause">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>
+        </button>
+        <button id="btn-restart" class="icon-btn sq-btn" type="button" aria-label="Restart">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <div class="canvas-frame">
+        <canvas id="stage" width="420" height="580"></canvas>
+      </div>
+      <div id="hint" class="hint">Drag or move to aim · Tap or Space to drop</div>
+    </main>
+
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="modal">
+        <div class="modal-badge neutral">PAUSED</div>
+        <h2>Game Paused</h2>
+        <div class="modal-actions">
+          <button id="btn-resume" class="primary-btn" type="button">Resume</button>
+          <button id="btn-pause-restart" class="secondary-btn" type="button">Restart Run</button>
+          <a class="secondary-btn" href="../../">Back to Arcade</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="over-overlay" class="overlay hidden">
+      <div class="modal">
+        <div class="modal-badge">RUN ENDED</div>
+        <h2>Cup Overflowed</h2>
+        <div class="modal-stats">
+          <div class="m-stat"><span>SCORE</span><strong id="over-score">0</strong></div>
+          <div class="m-stat"><span>BEST</span><strong id="over-best">0</strong></div>
+          <div class="m-stat"><span>MAX ORB</span><strong id="over-max">2</strong></div>
+        </div>
+        <button id="btn-again" class="primary-btn" type="button">Play Again</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./js/game.js?v=3"></script>
+</body>
+</html>

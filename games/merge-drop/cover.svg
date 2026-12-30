@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="15%" r="85%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0b0f18"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="48" fill="url(#bg)"/>
+  <line x1="60" y1="130" x2="452" y2="130" stroke="#ef4444" stroke-width="5" stroke-dasharray="14 10" stroke-opacity="0.5"/>
+  <circle cx="256" cy="360" r="96" fill="#f59e0b"/>
+  <text x="256" y="380" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="60" fill="#1c1917">1024</text>
+  <circle cx="152" cy="240" r="56" fill="#a855f7"/>
+  <text x="152" y="255" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="40" fill="#fff">128</text>
+  <circle cx="348" cy="245" r="46" fill="#ef4444"/>
+  <text x="348" y="259" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="36" fill="#fff">32</text>
+  <circle cx="256" cy="110" r="34" fill="#38bdf8"/>
+  <text x="256" y="122" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="28" fill="#082f49">2</text>
+</svg>

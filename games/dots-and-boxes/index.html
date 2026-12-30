@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1219" />
+  <title>Dots &amp; Boxes · Tanrix Arcade</title>
+  <link rel="stylesheet" href="./style.css?v=2" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="icon-btn" href="../../">← Arcade</a>
+      <div class="topbar-right">
+        <button id="btn-size" class="icon-btn" type="button">5×5</button>
+        <button id="btn-mode" class="icon-btn" type="button">vs AI</button>
+        <button id="btn-sound" class="icon-btn" type="button" aria-label="Toggle sound">🔊</button>
+        <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause">⏸</button>
+        <button id="btn-restart" class="icon-btn" type="button">↺</button>
+      </div>
+    </header>
+
+    <div class="scoreboard">
+      <div id="pill-1" class="p-pill active">
+        <span class="dot p1"></span>
+        <span id="p1-name">YOU</span>
+        <strong id="p1-score">0</strong>
+      </div>
+      <div id="turn-status" class="status-pill">YOUR TURN</div>
+      <div id="pill-2" class="p-pill">
+        <span class="dot p2"></span>
+        <span id="p2-name">BOT</span>
+        <strong id="p2-score">0</strong>
+      </div>
+    </div>
+
+    <main class="board-wrap">
+      <canvas id="board" width="600" height="600"></canvas>
+      <div class="hint">Tap or click between two dots to draw a line. Complete a box for a bonus turn!</div>
+    </main>
+
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="modal">
+        <h2>Game Paused</h2>
+        <p>Match is paused</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="primary-btn" type="button">Resume</button>
+          <button id="btn-pause-restart" class="secondary-btn" type="button">Restart Match</button>
+          <a class="secondary-btn" href="../../">Back to Arcade</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="win-overlay" class="overlay hidden">
+      <div class="modal">
+        <h2 id="win-title">You Win!</h2>
+        <p id="win-sub">Final Score: 14 – 11</p>
+        <button id="btn-again" class="primary-btn" type="button">Play Again</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./js/game.js?v=2"></script>
+</body>
+</html>

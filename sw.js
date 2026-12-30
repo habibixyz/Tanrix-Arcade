@@ -1,4 +1,4 @@
-const CACHE = 'tanrix-arcade-v3';
+const CACHE = 'tanrix-arcade-v4';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
